@@ -2,7 +2,7 @@ import { Color, Group, Mesh, MeshStandardMaterial, Vector4, type Texture } from 
 import type { LandCover } from "./api";
 
 /** Colour the existing surface; geometry, elevation, and STL export stay intact. */
-export function applyLandCover(root: Group, texture: Texture | null, bounds: LandCover["bounds"], sizeMm: number, colours = { woodland: new Color("#365d38"), rock: new Color("#96928a") }, physicalScale = { value: 1 }, enabled = { woodland: { value: 1 }, rock: { value: 1 } }): () => void {
+export function applyLandCover(root: Group, texture: Texture | null, bounds: LandCover["bounds"], sizeMm: number, colours = { woodland: new Color("#3F8E43"), rock: new Color("#545454") }, physicalScale = { value: 1 }, enabled = { woodland: { value: 1 }, rock: { value: 1 } }): () => void {
   const scale = sizeMm / Math.max(bounds[2] - bounds[0], bounds[3] - bounds[1]);
   const box = new Vector4(bounds[0] * scale, bounds[1] * scale,
     (bounds[2] - bounds[0]) * scale, (bounds[3] - bounds[1]) * scale);

@@ -27,15 +27,15 @@ class Physical(BaseModel):
 
 
 class ModelColours(BaseModel):
-    base: str = Field("#2a2a2a", pattern=r"^#[0-9a-fA-F]{6}$")
-    roads: str = Field("#555454", pattern=r"^#[0-9a-fA-F]{6}$")
-    buildings: str = Field("#c5b6a2", pattern=r"^#[0-9a-fA-F]{6}$")
-    snow: str = Field("#f3f4ef", pattern=r"^#[0-9a-fA-F]{6}$")
-    woodland: str = Field("#365d38", pattern=r"^#[0-9a-fA-F]{6}$")
-    rock: str = Field("#96928a", pattern=r"^#[0-9a-fA-F]{6}$")
-    terrain: str = Field("#7a8060", pattern=r"^#[0-9a-fA-F]{6}$")
-    water: str = Field("#6a8aa0", pattern=r"^#[0-9a-fA-F]{6}$")
-    route: str = Field("#c44545", pattern=r"^#[0-9a-fA-F]{6}$")
+    base: str = Field("#000000", pattern=r"^#[0-9a-fA-F]{6}$")
+    roads: str = Field("#545454", pattern=r"^#[0-9a-fA-F]{6}$")
+    buildings: str = Field("#FFFFFF", pattern=r"^#[0-9a-fA-F]{6}$")
+    snow: str = Field("#FFFFFF", pattern=r"^#[0-9a-fA-F]{6}$")
+    woodland: str = Field("#3F8E43", pattern=r"^#[0-9a-fA-F]{6}$")
+    rock: str = Field("#545454", pattern=r"^#[0-9a-fA-F]{6}$")
+    terrain: str = Field("#8E9890", pattern=r"^#[0-9a-fA-F]{6}$")
+    water: str = Field("#0A2989", pattern=r"^#[0-9a-fA-F]{6}$")
+    route: str = Field("#C12E1F", pattern=r"^#[0-9a-fA-F]{6}$")
 
 
 class StyleRef(BaseModel):
