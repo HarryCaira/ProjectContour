@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useEditorStore } from "@/lib/editor-store";
-import { DEFAULT_COLOURS } from "@/lib/settings";
+import { COLOUR_PALETTE, DEFAULT_COLOURS } from "@/lib/settings";
 import { useExport, useFeatureCoverage } from "@/lib/hooks";
 import { UploadButton } from "./UploadButton";
 import { Slider } from "./Slider";
@@ -103,24 +103,6 @@ export function EditorPanel() {
 
             <Divider />
 
-            <section className="space-y-4">
-              <h2 className="text-xs uppercase tracking-wider text-muted">Model</h2>
-              <fieldset className="space-y-2">
-                <legend className="text-xs uppercase tracking-wider text-muted">Physical size</legend>
-                <div className="grid grid-cols-2 gap-2">
-                  {([{ label: "Medium", sizeMm: 100 }, { label: "Large", sizeMm: 150 }] as const).map(({ label, sizeMm }) => (
-                    <label key={sizeMm} className={`flex cursor-pointer items-center gap-2 rounded-md border px-3 py-2 text-sm ${settings.physical.sizeMm === sizeMm ? "border-ink text-ink" : "border-line text-muted"}`}>
-                      <input type="radio" name="physical-size" value={sizeMm}
-                        checked={settings.physical.sizeMm === sizeMm}
-                        onChange={() => updateSettings((s) => ({ ...s, physical: { ...s.physical, sizeMm } }))}
-                        className="accent-accent" />
-                      <span>{label}<span className="block text-xs text-muted">{sizeMm} mm</span></span>
-                    </label>
-                  ))}
-                </div>
-              </fieldset>
-            </section>
-
             <section className="space-y-3">
               <div className="flex items-center justify-between">
                 <h2 className="text-xs uppercase tracking-wider text-muted">Colours</h2>
@@ -138,20 +120,21 @@ export function EditorPanel() {
               }).map((part) => {
                 const colour = settings.style.colours?.[part] ?? DEFAULT_COLOURS[part];
                 return (
-                  <label key={part} className="flex items-center justify-between gap-3 text-sm">
-                    <span className="capitalize">{part}</span>
-                    <span className="flex items-center gap-2">
-                      <span className="text-xs font-mono text-muted uppercase">{colour}</span>
-                      <input type="color" aria-label={`${part} colour`} value={colour}
-                        className="h-8 w-10 cursor-pointer rounded border border-line bg-transparent p-0.5"
-                        onChange={(event) => {
-                          const value = event.target.value;
-                          updateSettings((s) => ({ ...s, style: { ...s.style,
+                  <fieldset key={part} className="space-y-2">
+                    <legend className="text-sm capitalize">{part}</legend>
+                    <div className="grid grid-cols-8 gap-2">
+                      {COLOUR_PALETTE.map(({ name, value }) => (
+                        <button key={value} type="button"
+                          aria-label={`${part}: ${name}`} aria-pressed={colour.toUpperCase() === value}
+                          title={`${name} ${value}`}
+                          className={`h-7 w-7 rounded-full border border-line focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${colour.toUpperCase() === value ? "ring-2 ring-ink ring-offset-2 ring-offset-canvas" : "hover:ring-1 hover:ring-ink hover:ring-offset-2"}`}
+                          style={{ backgroundColor: value }}
+                          onClick={() => updateSettings((s) => ({ ...s, style: { ...s.style,
                             colours: { ...DEFAULT_COLOURS, ...s.style.colours, [part]: value },
-                          } }));
-                        }} />
-                    </span>
-                  </label>
+                          } }))} />
+                      ))}
+                    </div>
+                  </fieldset>
                 );
               })}
             </section>

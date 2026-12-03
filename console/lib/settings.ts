@@ -20,7 +20,18 @@ export const PhysicalSchema = z.object({
   resolutionMm: z.number().positive().default(0.2),
 });
 
-export const DEFAULT_COLOURS = { base: "#2a2a2a", roads: "#555454", buildings: "#c5b6a2", snow: "#f3f4ef", terrain: "#7a8060", water: "#6a8aa0", route: "#c44545", woodland: "#365d38", rock: "#96928a" };
+export const COLOUR_PALETTE = [
+  { name: "Black", value: "#000000" },
+  { name: "White", value: "#FFFFFF" },
+  { name: "Blue", value: "#0A2989" },
+  { name: "Green", value: "#3F8E43" },
+  { name: "Red", value: "#C12E1F" },
+  { name: "Dark Gray", value: "#545454" },
+  { name: "Gray", value: "#8E9890" },
+  { name: "Brown", value: "#9D432C" },
+] as const;
+
+export const DEFAULT_COLOURS = { base: "#000000", roads: "#545454", buildings: "#FFFFFF", snow: "#FFFFFF", terrain: "#8E9890", water: "#0A2989", route: "#C12E1F", woodland: "#3F8E43", rock: "#545454" };
 const hexColour = z.string().regex(/^#[0-9a-fA-F]{6}$/);
 export const ColoursSchema = z.object({
   base: hexColour.default(DEFAULT_COLOURS.base),

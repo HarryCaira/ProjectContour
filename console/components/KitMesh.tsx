@@ -35,13 +35,13 @@ export function KitMesh({ coverEnabled, snow, glb, landCover, meshSizeMm, modelR
   const coverState = useRef({ woodland: { value: 1 }, rock: { value: 1 } });
   coverState.current.woodland.value = coverEnabled.woodland ? 1 : 0;
   coverState.current.rock.value = coverEnabled.rock ? 1 : 0;
-  const snowState = useRef({ enabled: { value: 0 }, line: { value: .72 }, colour: new Color("#f3f4ef") });
+  const snowState = useRef({ enabled: { value: 0 }, line: { value: .72 }, colour: new Color("#FFFFFF") });
   snowState.current.enabled.value = snow?.enabled ? 1 : 0;
   snowState.current.line.value = snow?.snowline ?? .72;
-  snowState.current.colour.set(colours.snow ?? "#f3f4ef");
+  snowState.current.colour.set(colours.snow ?? "#FFFFFF");
   const woodlandPhysicalScale = useRef({ value: 1 });
   woodlandPhysicalScale.current.value = physicalSizeMm / meshSizeMm;
-  const coverColours = useRef({ woodland: new Color("#365d38"), rock: new Color("#96928a") });
+  const coverColours = useRef({ woodland: new Color("#3F8E43"), rock: new Color("#545454") });
   const attachModel = useCallback((object: Group | null) => {
     modelRef.current = object ?? new Group();
   }, [modelRef]);
@@ -90,8 +90,8 @@ export function KitMesh({ coverEnabled, snow, glb, landCover, meshSizeMm, modelR
   }, [root, verticalExaggeration, physicalSizeMm, routeWidthScale, routeHeightScale]);
 
   useLayoutEffect(() => {
-    coverColours.current.woodland.set(colours.woodland ?? "#365d38");
-    coverColours.current.rock.set(colours.rock ?? "#96928a");
+    coverColours.current.woodland.set(colours.woodland ?? "#3F8E43");
+    coverColours.current.rock.set(colours.rock ?? "#545454");
     if (root) setKitColours(root, colours);
   }, [root, colours]);
 
