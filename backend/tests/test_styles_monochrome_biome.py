@@ -65,4 +65,4 @@ def test_custom_palette_preserves_defaults_and_is_exported():
         manifest = json.loads(archive.read("manifest.json"))
     colours = {p["name"]: p["material"]["colour"] for p in manifest["parts"]}
     assert colours == {"land": "#123456", "water": "#abcdef", "route": "#fedcba", "plinth": "#654321"}
-    assert MonochromeBiome().apply(scene, _settings()).part("land").material.colour == "#7a8060"
+    assert MonochromeBiome().apply(scene, _settings()).part("land").material.colour == "#8E9890"

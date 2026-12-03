@@ -1,18 +1,21 @@
-"""Monochrome biome style: muted earth palette with a contrasting accent for the route."""
+"""Monochrome biome style: production palette with a contrasting accent for the route."""
 from __future__ import annotations
 
 from dataclasses import replace
 
 from contour.kit import KitPart, Material, MeshKit
-from contour.settings import Settings
+from contour.settings import ModelColours, Settings
 from contour.style import NeutralScene, Style
 
 
+_DEFAULT_COLOURS = ModelColours()
+
+
 class MonochromeBiome(Style):
-    LAND = Material(colour="#7a8060", roughness=0.85)
-    WATER = Material(colour="#6a8aa0", roughness=0.6)
-    ROUTE = Material(colour="#c44545", roughness=0.55)
-    PLINTH = Material(colour="#2a2a2a", roughness=0.9)
+    LAND = Material(colour=_DEFAULT_COLOURS.terrain, roughness=0.85)
+    WATER = Material(colour=_DEFAULT_COLOURS.water, roughness=0.6)
+    ROUTE = Material(colour=_DEFAULT_COLOURS.route, roughness=0.55)
+    PLINTH = Material(colour=_DEFAULT_COLOURS.base, roughness=0.9)
 
     def apply(self, scene: NeutralScene, settings: Settings) -> MeshKit:
         parts: list[KitPart] = [KitPart(name="land", mesh=scene.land, material=replace(self.LAND, colour=settings.style.colours.terrain))]
